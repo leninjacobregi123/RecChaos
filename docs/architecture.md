@@ -16,12 +16,12 @@
     ```
 
 
-| Stage | Component | v1 choice |
+| Stage | Component | Replicates |
 | --- | --- | --- |
-| Candidate sources | Two-tower retrieval with logQ correction + FAISS; item-to-item co-occurrence; trending | to build |
-| Ranking | Multi-task ranker (click / purchase heads) | to build |
-| Re-ranking | Diversity (MMR) and business rules | to build |
-| Serving | FastAPI, versioned index and model | to build |
-| Telemetry | Per-stage counts, score distributions, coverage, freshness | to build |
+| Candidate sources | Item-to-item CF; MF/BPR; YouTube DNN candidate generation; two-tower with logQ correction + FAISS | R1–R4 |
+| Ranking | YouTube DNN ranker, then MMoE multi-task ranker | R3, R5 |
+| Re-ranking | MMR / DPP diversity + business rules | R6 |
+| Serving | FastAPI, versioned index and model | Week 5 |
+| Telemetry | Per-stage counts, score distributions, coverage, freshness | Week 6 |
 
 Each design choice is recorded as an ADR in [Decisions](decisions/index.md).

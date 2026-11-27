@@ -11,6 +11,8 @@ hide:
 
 <p class="rc-tagline">A fault-injection benchmark and reference RecSysOps stack for recommender systems. Break a working recommender on purpose, record exactly what broke, and measure which monitors notice.</p>
 
+<p class="rc-tagline"><em>Rebuild the recommenders that shaped the industry, then break them.</em></p>
+
 [Read the architecture](architecture.md){ .md-button .md-button--primary }
 [Follow the devlog](devlog/index.md){ .md-button }
 </div>
@@ -29,9 +31,9 @@ Recommenders rarely crash. They **fail silently**: a stale index, a dropped retr
 
     ---
 
-    Two-tower retrieval with FAISS, item-to-item and trending sources, a multi-task ranker and a diversity re-ranker, served with FastAPI.
+    Six landmark papers replicated step by step: item-to-item CF, MF/BPR, YouTube DNN, two-tower + FAISS, MMoE and MMR/DPP. Served with FastAPI.
 
-    `recsys/`
+    [:octicons-arrow-right-24: Replications](replications/index.md) · `recsys/`
 
 -   :material-history:{ .lg .middle } **Time replay**
 
@@ -63,7 +65,7 @@ Recommenders rarely crash. They **fail silently**: a stale index, a dropped retr
 
 <div class="grid cards rc-grid-2" markdown>
 
--   :material-map-outline: **[Roadmap](roadmap.md)**: nine weeks, one build gate per week
+-   :material-map-outline: **[Roadmap](roadmap.md)**: eleven weeks, replicate then break
 -   :material-notebook-outline: **[Devlog](devlog/index.md)**: Plan / Done / Broke / Learned / Next, daily
 -   :material-scale-balance: **[Decisions](decisions/index.md)**: every significant choice as an ADR
 -   :material-chart-box-outline: **[Results](experiments/index.md)**: experiments and the v1 benchmark report

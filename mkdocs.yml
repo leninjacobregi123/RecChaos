@@ -90,6 +90,9 @@ nav:
   - Project:
       - Architecture: architecture.md
       - Roadmap: roadmap.md
+      - Replications:
+          - replications/index.md
+          - Template: replications/template.md
       - Fault catalogue: faults/index.md
   - Devlog:
       - devlog/index.md

@@ -4,7 +4,7 @@
 
 <h1 align="center">RecChaos</h1>
 
-<p align="center"><b>A fault-injection benchmark and reference RecSysOps stack for recommender systems.</b></p>
+<p align="center"><b>A fault-injection benchmark and reference RecSysOps stack for recommender systems.</b><br><i>Rebuild the recommenders that shaped the industry, then break them.</i></p>
 
 <p align="center">
   <a href="https://leninjacobregi.me/RecChaos/"><img alt="Docs" src="https://img.shields.io/badge/docs-live-0EA5E9?style=flat-square"></a>
@@ -12,7 +12,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0A0E17?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="https://leninjacobregi.me/RecChaos/"><b>Documentation</b></a> · <a href="https://leninjacobregi.me/RecChaos/roadmap/">Roadmap</a> · <a href="https://leninjacobregi.me/RecChaos/devlog/">Devlog</a> · <a href="https://leninjacobregi.me/RecChaos/brand/">Brand</a></p>
+<p align="center"><a href="https://leninjacobregi.me/RecChaos/"><b>Documentation</b></a> · <a href="https://leninjacobregi.me/RecChaos/roadmap/">Roadmap</a> · <a href="https://leninjacobregi.me/RecChaos/replications/">Replications</a> · <a href="https://leninjacobregi.me/RecChaos/devlog/">Devlog</a> · <a href="https://leninjacobregi.me/RecChaos/brand/">Brand</a></p>
 
 ---
 
@@ -26,7 +26,7 @@ RecChaos builds a working multi-stage recommender, breaks it on purpose in recom
 
 | Part | Folder | What it does |
 | --- | --- | --- |
-| Reference recommender | `recsys/` | Two-tower retrieval + FAISS, item-to-item and trending sources, a multi-task ranker, a diversity re-ranker, served with FastAPI |
+| Reference recommender | `recsys/` | Built by replicating six landmark papers: Amazon item-to-item CF, MF/BPR, YouTube DNN, two-tower with logQ correction + FAISS, MMoE ranking, MMR/DPP re-ranking. Served with FastAPI |
 | Time replay | `replay/` | Replays a timestamped public dataset day by day, with daily retraining and per-stage telemetry |
 | Fault injector | `faults/` | Injects 10 silent-failure types at 3 severities and writes a ground-truth log |
 | Detectors + scorer | `detectors/`, `scorer/` | Statistical monitors, behavioural tests, an LLM judge and funnel attribution, scored against ground truth |
@@ -40,6 +40,7 @@ RecChaos builds a working multi-stage recommender, breaks it on purpose in recom
 The full docs site is at **[leninjacobregi.me/RecChaos](https://leninjacobregi.me/RecChaos/)**.
 
 - [Architecture](docs/architecture.md)
+- [Replications](docs/replications/index.md)
 - [Fault catalogue](docs/faults/index.md)
 - [Decision records](docs/decisions/index.md)
 - [Experiments](docs/experiments/index.md)
