@@ -1,12 +1,71 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
+<div class="rc-hero" markdown>
+<span class="rc-eyebrow">RecSysOps benchmark · v0 · in progress</span>
+
 # RecChaos
 
-A fault-injection benchmark and reference RecSysOps stack for recommender systems.
+<p class="rc-tagline">A fault-injection benchmark and reference RecSysOps stack for recommender systems. Break a working recommender on purpose, record exactly what broke, and measure which monitors notice.</p>
 
-Recommenders rarely crash. They fail silently, and quality drops while the system keeps serving. RecChaos builds a working multi-stage recommender, breaks it on purpose in ten recommender-specific ways, records exactly what broke, and scores how well different monitors detect and diagnose each failure.
+[Read the architecture](architecture.md){ .md-button .md-button--primary }
+[Follow the devlog](devlog/index.md){ .md-button }
+</div>
 
-- **Reference recommender**: retrieval, ranking and re-ranking, served with FastAPI
-- **Time replay**: a public dataset replayed day by day with daily retraining
-- **Fault injector**: 10 silent-failure types at 3 severities, with a ground-truth log
-- **Detectors and scorer**: four monitor families scored against ground truth
+## Why it exists
 
-Start with the [architecture](architecture.md) and the [roadmap](roadmap.md), then follow the [devlog](devlog/index.md).
+Recommenders rarely crash. They **fail silently**: a stale index, a dropped retrieval source, skewed features, popularity collapse. The system keeps serving while quality drops. Monitoring tools exist, but there is no public, reproducible way to test which of these failures they actually catch.
+
+<span class="rc-ok">healthy</span> → <span class="rc-fault">fault injected</span> → <span class="rc-alert">detected</span> → <span class="rc-ok">resolved</span>
+
+## The four parts
+
+<div class="grid cards rc-grid-2" markdown>
+
+-   :material-layers-triple-outline:{ .lg .middle } **Reference recommender**
+
+    ---
+
+    Two-tower retrieval with FAISS, item-to-item and trending sources, a multi-task ranker and a diversity re-ranker, served with FastAPI.
+
+    `recsys/`
+
+-   :material-history:{ .lg .middle } **Time replay**
+
+    ---
+
+    A timestamped public dataset replayed day by day, with daily retraining and per-stage telemetry.
+
+    `replay/`
+
+-   :material-flash-alert-outline:{ .lg .middle } **Fault injector**
+
+    ---
+
+    Ten recommender-specific silent failures at three severities, each written to a ground-truth log.
+
+    [:octicons-arrow-right-24: Fault catalogue](faults/index.md) · `faults/`
+
+-   :material-radar:{ .lg .middle } **Detectors & scorer**
+
+    ---
+
+    Statistical monitors, behavioural tests, an LLM judge and funnel attribution, scored against ground truth.
+
+    `detectors/` · `scorer/`
+
+</div>
+
+## Follow along
+
+<div class="grid cards rc-grid-2" markdown>
+
+-   :material-map-outline: **[Roadmap](roadmap.md)**: nine weeks, one build gate per week
+-   :material-notebook-outline: **[Devlog](devlog/index.md)**: Plan / Done / Broke / Learned / Next, daily
+-   :material-scale-balance: **[Decisions](decisions/index.md)**: every significant choice as an ADR
+-   :material-chart-box-outline: **[Results](experiments/index.md)**: experiments and the v1 benchmark report
+
+</div>

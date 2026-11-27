@@ -1,68 +1,104 @@
 site_name: RecChaos
 site_description: A fault-injection benchmark and reference RecSysOps stack for recommender systems
+site_author: Lenin Jacob
 site_url: https://leninjacobregi.me/RecChaos/
 repo_url: https://github.com/leninjacobregi123/RecChaos
 repo_name: leninjacobregi123/RecChaos
+edit_uri: edit/main/docs/
+copyright: RecChaos · MIT licensed · Built in public as <em>RecSysOps in Practice</em>
+
 theme:
   name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   font:
     text: Inter
     code: JetBrains Mono
   icon:
-    logo: material/pulse
     repo: fontawesome/brands/github
+    edit: material/pencil-outline
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
+    - navigation.indexes
     - navigation.top
     - navigation.footer
-    - content.code.copy
+    - toc.follow
+    - search.suggest
     - search.highlight
+    - content.code.copy
+    - content.action.edit
+  # Follows the reader's system setting; white (light) and black (dark) via the toggle.
   palette:
-    - scheme: slate
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
       primary: custom
       accent: custom
       toggle:
-        icon: material/brightness-7
-        name: Light mode
-    - scheme: default
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
       primary: custom
       accent: custom
       toggle:
-        icon: material/brightness-4
-        name: Dark mode
+        icon: material/weather-sunny
+        name: Switch to system preference
+
+# Order matters: tokens first, components second.
 extra_css:
+  - stylesheets/tokens.css
   - stylesheets/extra.css
+
 extra:
+  generator: false
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/leninjacobregi123/RecChaos
-    - icon: fontawesome/brands/linkedin
-      link: https://www.linkedin.com/
-    - icon: fontawesome/brands/youtube
-      link: https://www.youtube.com/
-    - icon: fontawesome/brands/medium
-      link: https://medium.com/
+      name: RecChaos on GitHub
+
 markdown_extensions:
+  - abbr
   - attr_list
   - md_in_html
-  - pymdownx.highlight
-  - pymdownx.inlinehilite
   - tables
   - admonition
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
 nav:
-  - Overview: index.md
-  - Architecture: architecture.md
-  - Roadmap: roadmap.md
+  - Home: index.md
+  - Project:
+      - Architecture: architecture.md
+      - Roadmap: roadmap.md
+      - Fault catalogue: faults/index.md
   - Devlog:
       - devlog/index.md
-      - "Day 1 (27 Nov 2026)": devlog/day-01.md
+      - "Day 1 · 27 Nov 2026": devlog/day-01.md
   - Decisions:
       - decisions/index.md
-      - "ADR-000 Template": decisions/ADR-000-template.md
-      - "ADR-001 Dataset": decisions/ADR-001-dataset.md
-  - Experiments: experiments/index.md
-  - Faults: faults/index.md
-  - Reports: reports/index.md
+      - "ADR-000 · Template": decisions/ADR-000-template.md
+      - "ADR-001 · Dataset": decisions/ADR-001-dataset.md
+  - Results:
+      - Experiments: experiments/index.md
+      - Reports: reports/index.md
+  - Brand: brand.md

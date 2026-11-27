@@ -13,6 +13,11 @@
 | 9 | Cold-start starvation | End to end | New items never get exposure |
 | 10 | Logging bug | Telemetry | Events dropped or duplicated, so metrics lie |
 
-<span class="rc-fault">injected</span> → <span class="rc-alert">detected</span> → <span class="rc-ok">resolved</span>
+## Lifecycle
+
+<span class="rc-ok">healthy</span> → <span class="rc-fault">injected</span> → <span class="rc-alert">detected</span> → <span class="rc-ok">resolved</span>
 
 Each fault is injected at three severities (low, medium, high) and recorded in a ground-truth log: fault, stage, start, end, severity.
+
+!!! info "Scoring"
+    A detector is scored on whether it fires during the fault window, how long it takes, and whether it names the right stage.

@@ -1,6 +1,20 @@
-# RecChaos
+<p align="center">
+  <img src="docs/assets/logo.svg" width="72" alt="RecChaos logo">
+</p>
 
-**A fault-injection benchmark and reference RecSysOps stack for recommender systems.**
+<h1 align="center">RecChaos</h1>
+
+<p align="center"><b>A fault-injection benchmark and reference RecSysOps stack for recommender systems.</b></p>
+
+<p align="center">
+  <a href="https://leninjacobregi.me/RecChaos/"><img alt="Docs" src="https://img.shields.io/badge/docs-live-0EA5E9?style=flat-square"></a>
+  <a href="https://github.com/leninjacobregi123/RecChaos/actions/workflows/docs.yml"><img alt="Docs build" src="https://img.shields.io/github/actions/workflow/status/leninjacobregi123/RecChaos/docs.yml?branch=main&style=flat-square&label=build"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0A0E17?style=flat-square"></a>
+</p>
+
+<p align="center"><a href="https://leninjacobregi.me/RecChaos/"><b>Documentation</b></a> · <a href="https://leninjacobregi.me/RecChaos/roadmap/">Roadmap</a> · <a href="https://leninjacobregi.me/RecChaos/devlog/">Devlog</a> · <a href="https://leninjacobregi.me/RecChaos/brand/">Brand</a></p>
+
+---
 
 Recommender systems rarely crash. They fail *silently*: a stale index, a dropped retrieval source, skewed features, popularity collapse, or new items that never get shown. The system keeps serving results while quality drops. Monitoring tools exist, but there is no public, reproducible way to test which of these failures they actually catch.
 
@@ -20,6 +34,8 @@ RecChaos builds a working multi-stage recommender, breaks it on purpose in recom
 **Week 1: setting up.** Follow along in the [devlog](docs/devlog/index.md) and the [roadmap](docs/roadmap.md).
 
 ## Documentation
+
+The full docs site is at **[leninjacobregi.me/RecChaos](https://leninjacobregi.me/RecChaos/)**.
 
 - [Architecture](docs/architecture.md)
 - [Fault catalogue](docs/faults/index.md)

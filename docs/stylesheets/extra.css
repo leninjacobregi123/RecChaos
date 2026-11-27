@@ -1,57 +1,113 @@
-/* RecChaos theme: "incident console"
-   Signal teal  = healthy system / the brand
-   Fault amber  = injected fault / warning
-   Alert red    = detected failure / incident
-   Deep slate   = console background            */
+/* ==========================================================================
+   RecChaos components
+   Built only from variables in tokens.css. Sections:
+     1. Chrome (header, tabs)   2. Typography   3. Tables
+     4. Cards, hero, buttons    5. Status tags  6. Admonitions & code
+     7. Brand swatches
+   ========================================================================== */
 
-:root {
-  --rc-teal: #14b8a6;
-  --rc-teal-deep: #0f4c5c;
-  --rc-amber: #f59e0b;
-  --rc-red: #ef4444;
-  --rc-slate: #0b1220;
-  --rc-slate-2: #111a2e;
+/* 1. Chrome ---------------------------------------------------------------- */
+.md-header { border-bottom: 2px solid var(--rc-sky); box-shadow: none; }
+.md-tabs   { border-bottom: 1px solid var(--rc-black-3); }
+.md-tabs__link { opacity: .75; font-weight: 500; }
+.md-tabs__link--active, .md-tabs__link:hover { opacity: 1; color: var(--rc-sky-light); }
+.md-header__topic:first-child { font-weight: 700; letter-spacing: -0.01em; }
+.md-footer, .md-footer-meta { background-color: var(--rc-black); }
+
+/* 2. Typography ----------------------------------------------------------- */
+.md-typeset h1, .md-typeset h2, .md-typeset h3 { color: var(--rc-heading); }
+.md-typeset h1 { font-weight: 800; letter-spacing: -0.025em; }
+.md-typeset h2 {
+  font-weight: 700; letter-spacing: -0.015em;
+  border-bottom: 1px solid var(--rc-line); padding-bottom: .3em; margin-top: 2em;
 }
+.md-typeset h3 { font-weight: 650; }
+.md-typeset a { text-underline-offset: 3px; }
+.md-typeset a:hover { color: var(--rc-sky); }
 
-/* Dark (default) */
-[data-md-color-scheme="slate"] {
-  --md-primary-fg-color: var(--rc-slate-2);
-  --md-primary-fg-color--light: #1b2742;
-  --md-primary-fg-color--dark: var(--rc-slate);
-  --md-accent-fg-color: var(--rc-teal);
-  --md-default-bg-color: var(--rc-slate);
-  --md-code-bg-color: #0e1628;
-  --md-typeset-a-color: var(--rc-teal);
+/* 3. Tables --------------------------------------------------------------- */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--rc-line); border-radius: var(--rc-radius);
+  font-size: .74rem; box-shadow: none;
 }
-
-/* Light */
-[data-md-color-scheme="default"] {
-  --md-primary-fg-color: var(--rc-teal-deep);
-  --md-primary-fg-color--light: #1d6b7d;
-  --md-primary-fg-color--dark: #0a3540;
-  --md-accent-fg-color: #0d9488;
-  --md-typeset-a-color: #0f766e;
-}
-
-/* Header: thin signal line under the bar */
-.md-header { border-bottom: 2px solid var(--rc-teal); }
-
-/* Headings */
-.md-typeset h1 { font-weight: 700; letter-spacing: -0.02em; }
-.md-typeset h2 { font-weight: 650; border-bottom: 1px solid rgba(20,184,166,.25); padding-bottom: .2em; }
-
-/* Tables read like dashboards */
 .md-typeset table:not([class]) th {
-  background: rgba(20,184,166,.12);
-  font-family: "JetBrains Mono", monospace;
-  font-size: .72rem; text-transform: uppercase; letter-spacing: .04em;
+  background: var(--rc-table-head); color: var(--rc-white);
+  font-family: var(--rc-font-code); font-size: .66rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.md-typeset table:not([class]) tr:hover { background: var(--rc-sky-tint); }
+
+/* 4. Cards, hero, buttons ------------------------------------------------- */
+.md-typeset .grid.cards > ul > li {
+  border: 1px solid var(--rc-line); border-radius: var(--rc-radius);
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--rc-sky); box-shadow: var(--rc-shadow); transform: translateY(-1px);
+}
+.md-typeset .grid.cards .lg { color: var(--rc-sky); }
+
+/* Two-column grid: <div class="grid cards rc-grid-2" markdown> */
+@media screen and (min-width: 45em) {
+  .md-typeset .grid.rc-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Status tags: use <span class="rc-ok">healthy</span> etc. */
-.rc-ok, .rc-fault, .rc-alert {
-  font-family: "JetBrains Mono", monospace; font-size: .7rem;
-  padding: .1em .5em; border-radius: 4px; font-weight: 600;
+/* Landing page: no edit button above the hero */
+.md-content:has(.rc-hero) .md-content__button { display: none; }
+
+.rc-hero { padding: .4rem 0 1.4rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--rc-line); }
+.md-typeset .rc-hero > p:first-child { margin-top: 0; }
+.md-typeset .rc-hero h1 { font-size: 2.4rem; margin: .2rem 0 .5rem; }
+.md-typeset .rc-tagline { font-size: 1.02rem; color: var(--rc-muted); max-width: 40rem; margin: 0 0 1.3rem; }
+.rc-eyebrow {
+  font-family: var(--rc-font-code); font-size: .66rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--rc-link);
 }
-.rc-ok    { color: var(--rc-teal);  background: rgba(20,184,166,.12); }
-.rc-fault { color: var(--rc-amber); background: rgba(245,158,11,.12); }
-.rc-alert { color: var(--rc-red);   background: rgba(239,68,68,.12); }
+
+/* Buttons: primary = solid sky, secondary = sky outline */
+.md-typeset .md-button {
+  border-radius: var(--rc-radius-sm); font-weight: 600; padding: .5em 1.3em;
+  border: 1.5px solid var(--rc-sky); color: var(--rc-link);
+}
+.md-typeset .md-button--primary {
+  background: var(--rc-sky); border-color: var(--rc-sky); color: var(--rc-black);
+}
+.md-typeset .md-button:hover, .md-typeset .md-button:focus {
+  background: var(--rc-sky-deep); border-color: var(--rc-sky-deep); color: var(--rc-white);
+}
+
+/* 5. Status tags: <span class="rc-ok">healthy</span> ---------------------- */
+.rc-ok, .rc-fault, .rc-alert, .rc-neutral {
+  display: inline-block; font-family: var(--rc-font-code);
+  font-size: .64rem; font-weight: 600; line-height: 1.7;
+  padding: 0 .55em; border-radius: var(--rc-radius-sm);
+  text-transform: uppercase; letter-spacing: .05em; vertical-align: middle;
+}
+.rc-ok      { color: var(--rc-link);   background: var(--rc-sky-tint); }         /* healthy / resolved / done */
+.rc-fault   { color: var(--rc-danger); box-shadow: inset 0 0 0 1px var(--rc-danger); } /* injected fault */
+.rc-alert   { color: var(--rc-white);  background: var(--rc-red); }              /* detected failure */
+.rc-neutral { color: var(--md-default-fg-color--light); box-shadow: inset 0 0 0 1px var(--rc-line); } /* planned */
+
+/* 6. Admonitions & code --------------------------------------------------- */
+.md-typeset .admonition, .md-typeset details {
+  border-radius: var(--rc-radius); border-width: 0 0 0 3px; box-shadow: none; font-size: .74rem;
+}
+/* Callouts use the palette: sky = information, ink = caution, red = danger/faults */
+.md-typeset :is(.admonition, details):is(.note, .abstract, .info, .tip, .success, .question, .example) { border-color: var(--rc-sky); }
+.md-typeset :is(.note, .abstract, .info, .tip, .success, .question, .example) > :is(.admonition-title, summary) { background-color: var(--rc-sky-tint); }
+.md-typeset :is(.note, .abstract, .info, .tip, .success, .question, .example) > :is(.admonition-title, summary)::before { background-color: var(--rc-sky); }
+.md-typeset :is(.admonition, details).warning { border-color: var(--rc-heading); }
+.md-typeset .warning > :is(.admonition-title, summary) { background-color: var(--rc-surface); }
+.md-typeset .warning > :is(.admonition-title, summary)::before { background-color: var(--rc-heading); }
+.md-typeset :is(.admonition, details):is(.danger, .failure, .bug, .error) { border-color: var(--rc-red); }
+.md-typeset :is(.danger, .failure, .bug, .error) > :is(.admonition-title, summary) { background-color: var(--rc-red-tint); }
+.md-typeset :is(.danger, .failure, .bug, .error) > :is(.admonition-title, summary)::before { background-color: var(--rc-red); }
+.md-typeset pre > code { border: 1px solid var(--rc-line); border-radius: var(--rc-radius); }
+
+/* 7. Brand swatches (brand page) ----------------------------------------- */
+.rc-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+@media screen and (min-width: 45em) { .rc-swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.rc-swatch { border: 1px solid var(--rc-line); border-radius: var(--rc-radius); overflow: hidden; font-size: .68rem; }
+.rc-swatch > div:first-child { height: 4.2rem; border-bottom: 1px solid var(--rc-line); }
+.rc-swatch > div:last-child { padding: .5rem .7rem; font-family: var(--rc-font-code); }
+.rc-swatch strong { display: block; font-family: var(--rc-font-text); font-size: .74rem; }

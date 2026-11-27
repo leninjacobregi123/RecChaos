@@ -16,10 +16,11 @@ wandb/
 # Docs build
 site/
 
-# Editors / OS
+# Editors / OS / tooling
 .vscode/
 .idea/
 .DS_Store
+.playwright-mcp/
 
 # Secrets
 .env
