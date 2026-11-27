@@ -6,7 +6,11 @@
 - Write the public "why I'm building this" post
 
 ## Done
--
+- Repo, docs site (leninjacobregi.me/RecChaos) and four-colour brand system
+- Architecture diagram
+- Six-project plan and 11-week roadmap
+- Data loader `recsys/data.py`: download, dedupe, 5-core filter, stats; tests in `tests/test_data.py`
+- Exploration notebook `notebooks/01_explore_dataset.ipynb`
 
 ## Broke
 -

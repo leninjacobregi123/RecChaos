@@ -12,10 +12,10 @@ RecChaos needs timestamped user–item interactions to replay day by day, item m
 3. **MIND (news)**: strong for freshness faults, but short item lifetimes complicate the replay
 
 ## Decision
-Amazon Reviews 2023, one category. **Category: TBD** (pick one mid-sized category and record it here).
+Amazon Reviews 2023, one category. **Category: Video_Games** (proposed; accept once the Day 1 stats confirm enough daily traffic for the replay).
 
 ## Consequences
 - Timestamped interactions support the replay clock and daily retraining
 - Metadata supports cold-start and item-to-item sources
 - Results are comparable with published Amazon 2023 baselines
-- Raw data stays out of git (`data/` is ignored); a download script will be added
+- Raw data stays out of git (`data/` is ignored); `python -m recsys.data` downloads and builds the 5-core parquet

@@ -16,11 +16,11 @@
     ```
 
 
-| Stage | Component | Replicates |
+| Stage | Component | Project |
 | --- | --- | --- |
-| Candidate sources | Item-to-item CF; MF/BPR; YouTube DNN candidate generation; two-tower with logQ correction + FAISS | R1–R4 |
-| Ranking | YouTube DNN ranker, then MMoE multi-task ranker | R3, R5 |
-| Re-ranking | MMR / DPP diversity + business rules | R6 |
+| Candidate sources | Item-to-item CF; MF/BPR; YouTube DNN candidate generation; two-tower with logQ correction + FAISS | P1–P4 |
+| Ranking | YouTube DNN ranker, then MMoE multi-task ranker | P3, P5 |
+| Re-ranking | MMR / DPP diversity + business rules | P6 |
 | Serving | FastAPI, versioned index and model | Week 5 |
 | Telemetry | Per-stage counts, score distributions, coverage, freshness | Week 6 |
 

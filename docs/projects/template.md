@@ -1,4 +1,4 @@
-# R#: Paper title (Authors, Year)
+# P#: Paper title (Authors, Year)
 
 - **Status:** planned | in progress | done
 - **Code:** `recsys/...`
@@ -10,7 +10,7 @@ The problem they faced, and their method, in a few sentences.
 ## Why they built it this way
 The constraint (scale, latency, data, objective) that forced this design.
 
-## What I replicated
+## What I built
 The parts I built and the parts I left out.
 
 ## What differs
@@ -20,7 +20,7 @@ Dataset, scale, features, and training budget compared with the paper.
 | Model | Recall@K | NDCG@K |
 | --- | --- | --- |
 | Previous step | | |
-| This replication | | |
+| This project | | |
 
 Does it reproduce the paper's claim? If not, why not?
 

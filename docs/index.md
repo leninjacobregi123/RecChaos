@@ -31,9 +31,9 @@ Recommenders rarely crash. They **fail silently**: a stale index, a dropped retr
 
     ---
 
-    Six landmark papers replicated step by step: item-to-item CF, MF/BPR, YouTube DNN, two-tower + FAISS, MMoE and MMR/DPP. Served with FastAPI.
+    Six projects, each rebuilding a landmark paper: item-to-item CF, MF/BPR, YouTube DNN, two-tower + FAISS, MMoE and MMR/DPP. Served with FastAPI.
 
-    [:octicons-arrow-right-24: Replications](replications/index.md) · `recsys/`
+    [:octicons-arrow-right-24: Projects](projects/index.md) · `recsys/`
 
 -   :material-history:{ .lg .middle } **Time replay**
 
@@ -65,7 +65,7 @@ Recommenders rarely crash. They **fail silently**: a stale index, a dropped retr
 
 <div class="grid cards rc-grid-2" markdown>
 
--   :material-map-outline: **[Roadmap](roadmap.md)**: eleven weeks, replicate then break
+-   :material-map-outline: **[Roadmap](roadmap.md)**: eleven weeks, build then break
 -   :material-notebook-outline: **[Devlog](devlog/index.md)**: Plan / Done / Broke / Learned / Next, daily
 -   :material-scale-balance: **[Decisions](decisions/index.md)**: every significant choice as an ADR
 -   :material-chart-box-outline: **[Results](experiments/index.md)**: experiments and the v1 benchmark report

@@ -5,7 +5,7 @@ cd ~/Documents/recchaos
 
 # 1. Python env + docs
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-docs.txt
 mkdocs serve            # open http://127.0.0.1:8000 to check the site
 
 # 2. Git
