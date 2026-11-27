@@ -1,6 +1,6 @@
 site_name: RecChaos
 site_description: A fault-injection benchmark and reference RecSysOps stack for recommender systems
-repo_url: https://github.com/leninjacobregi/recchaos
+repo_url: https://github.com/leninjacobregi123/RecChaos
 repo_name: recchaos
 theme:
   name: material
