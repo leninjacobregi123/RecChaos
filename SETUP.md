@@ -1,26 +1,39 @@
-# Day 1 setup (run these yourself)
+# Run RecChaos locally
 
 ```bash
-cd ~/Documents/recchaos
-
-# 1. Python env + docs
+git clone https://github.com/leninjacobregi123/RecChaos.git
+cd RecChaos
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt -r requirements-docs.txt
-mkdocs serve            # open http://127.0.0.1:8000 to check the site
-
-# 2. Git
-git init -b main
-git add .
-git commit -m "Day 1: repo scaffold, docs site, ADR-001"
-
-# 3. GitHub (log in with your own account first: gh auth login)
-gh repo create recchaos --public --source . --push
-
-# 4. Docs on GitHub Pages
-#    The workflow in .github/workflows/docs.yml deploys on every push to main.
-#    After the first push: GitHub repo → Settings → Pages → Source: "Deploy from a branch" → gh-pages / root.
+pip install -r requirements.txt
 ```
 
-If your GitHub username isn't `leninjacobregi`, fix `repo_url` in `mkdocs.yml`.
+## 1. Get the data (about 815 MB download)
 
-Then: create a GitHub Projects board (Todo / Doing / Done) and add the Day 1 checklist from `docs/roadmap.md`.
+```bash
+python -m recsys.data --category Video_Games --no-meta
+```
+
+Builds `data/processed/Video_Games_5core.parquet`. `data/` is gitignored.
+
+## 2. Run the tests
+
+```bash
+pytest
+```
+
+## 3. Run the Week 1 experiments
+
+```bash
+python -m recsys.evaluate --all
+```
+
+Fits every model on the training window, tunes on validation and scores the December 2022 test month (dates in [ADR-002](docs/decisions/ADR-002-time-windows.md)). Each run is written to `artifacts/runs/` as JSON.
+
+## 4. Docs site
+
+```bash
+pip install -r requirements-docs.txt
+mkdocs serve        # http://127.0.0.1:8000
+```
+
+Pushing to `main` deploys the site to GitHub Pages via `.github/workflows/docs.yml`.

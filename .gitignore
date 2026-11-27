@@ -24,3 +24,7 @@ site/
 
 # Secrets
 .env
+
+# Private session context (personal details; never commit)
+RECCHAOS_HANDOFF.md
+CLAUDE.local.md

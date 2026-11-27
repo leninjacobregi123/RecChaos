@@ -62,6 +62,9 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/leninjacobregi123/RecChaos
       name: RecChaos on GitHub
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/lenin-jacob-regi
+      name: Lenin on LinkedIn
 
 markdown_extensions:
   - abbr
@@ -92,6 +95,7 @@ nav:
       - Roadmap: roadmap.md
       - Projects:
           - projects/index.md
+          - "P1 · Item-to-item CF": projects/p1-item-to-item.md
           - Template: projects/template.md
       - Fault catalogue: faults/index.md
   - Devlog:
@@ -103,6 +107,8 @@ nav:
       - "ADR-001 · Dataset": decisions/ADR-001-dataset.md
       - "ADR-002 · Time windows": decisions/ADR-002-time-windows.md
   - Results:
-      - Experiments: experiments/index.md
+      - Experiments:
+          - experiments/index.md
+          - "EXP-001 · Week 1 baselines": experiments/exp-001-week1-baselines.md
       - Reports: reports/index.md
   - Brand: brand.md

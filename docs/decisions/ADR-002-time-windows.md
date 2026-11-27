@@ -46,6 +46,7 @@ Evaluation scores only users who appear in the evaluated period. Metrics: Recall
 ## Consequences
 - Every project is compared on identical future data, so "B beats A" claims are like for like
 - The split is strictly by time, so there is no leakage from the future into training
-- About 19% of test users (590 of 3,051) have no training history. Personalised models can't score them; they fall back to popularity, and results should be reported for both groups
+- About 19% of test users (590 of 3,051) have no training history, and some test interactions are with items never seen in training. Week 1 scores only users with history and drops unseen items (`recsys/split.py: eval_targets`); both counts are logged with every run. New users and new items are the cold-start problem, handled from fault 9 onward
+- Validation fits on train and scores Oct–Nov; test refits on train + validation (everything before 2022-12-01) and scores December once
 - The test month is December, a holiday peak (volume rises from about 3,800 in September to 6,000 in November). Revisit if results look seasonal
 - The offline train period overlaps the replay window; that is fine because the two are used for different experiments, but no replay result should be compared directly with a P1–P6 test score

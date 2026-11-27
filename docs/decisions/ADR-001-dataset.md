@@ -12,7 +12,7 @@ RecChaos needs timestamped user–item interactions to replay day by day, item m
 3. **MIND (news)**: strong for freshness faults, but short item lifetimes complicate the replay
 
 ## Decision
-Amazon Reviews 2023, one category. **Category: Video_Games.** The Day 1 stats confirm enough daily traffic to retrain every day; the time windows are in [ADR-002](ADR-002-time-windows.md).
+Amazon Reviews 2023, one category. **Category: Video_Games.** It has a steady stream of new releases, which suits the cold-start faults (fault 9). The Day 1 stats confirm enough daily traffic to retrain every day; the time windows are in [ADR-002](ADR-002-time-windows.md).
 
 ## Day 1 numbers (Video_Games, 5-core)
 | Stat | Value |

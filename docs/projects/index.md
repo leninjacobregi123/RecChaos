@@ -4,7 +4,7 @@ Production systems can't be copied: their data and scale aren't public. What can
 
 | Project | Paper | The "why" it teaches | Week | Status |
 | --- | --- | --- | --- | --- |
-| P1 | Amazon item-to-item collaborative filtering (Linden et al., 2003) | Why item-based CF scaled when user-based CF didn't | 1 | <span class="rc-ok">in progress</span> |
+| P1 | Amazon item-to-item collaborative filtering (Linden et al., 2003) | Why item-based CF scaled when user-based CF didn't | 1 | <span class="rc-ok">done</span> · [note](p1-item-to-item.md) |
 | P2 | Matrix factorization / BPR (Netflix Prize era) | Why learned embeddings beat neighbourhood methods | 2 | <span class="rc-neutral">planned</span> |
 | P3 | Deep Neural Networks for YouTube Recommendations (Covington et al., 2016) | Why recommenders split into stages | 3 | <span class="rc-neutral">planned</span> |
 | P4 | Sampling-bias-corrected two-tower retrieval (Yi et al., Google, 2019) + FAISS | Why in-batch negatives are biased and how logQ fixes it | 4 | <span class="rc-neutral">planned</span> |
