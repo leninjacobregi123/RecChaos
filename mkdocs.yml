@@ -1,23 +1,52 @@
 site_name: RecChaos
 site_description: A fault-injection benchmark and reference RecSysOps stack for recommender systems
+site_url: https://leninjacobregi.me/RecChaos/
 repo_url: https://github.com/leninjacobregi123/RecChaos
-repo_name: recchaos
+repo_name: leninjacobregi123/RecChaos
 theme:
   name: material
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/pulse
+    repo: fontawesome/brands/github
   features:
     - navigation.sections
     - navigation.top
+    - navigation.footer
     - content.code.copy
+    - search.highlight
   palette:
-    - scheme: default
+    - scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
-        name: Dark mode
-    - scheme: slate
+        name: Light mode
+    - scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
-        name: Light mode
+        name: Dark mode
+extra_css:
+  - stylesheets/extra.css
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/leninjacobregi123/RecChaos
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/
+    - icon: fontawesome/brands/youtube
+      link: https://www.youtube.com/
+    - icon: fontawesome/brands/medium
+      link: https://medium.com/
 markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
   - tables
   - admonition
   - pymdownx.superfences

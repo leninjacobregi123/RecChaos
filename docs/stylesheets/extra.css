@@ -1,0 +1,57 @@
+/* RecChaos theme: "incident console"
+   Signal teal  = healthy system / the brand
+   Fault amber  = injected fault / warning
+   Alert red    = detected failure / incident
+   Deep slate   = console background            */
+
+:root {
+  --rc-teal: #14b8a6;
+  --rc-teal-deep: #0f4c5c;
+  --rc-amber: #f59e0b;
+  --rc-red: #ef4444;
+  --rc-slate: #0b1220;
+  --rc-slate-2: #111a2e;
+}
+
+/* Dark (default) */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--rc-slate-2);
+  --md-primary-fg-color--light: #1b2742;
+  --md-primary-fg-color--dark: var(--rc-slate);
+  --md-accent-fg-color: var(--rc-teal);
+  --md-default-bg-color: var(--rc-slate);
+  --md-code-bg-color: #0e1628;
+  --md-typeset-a-color: var(--rc-teal);
+}
+
+/* Light */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--rc-teal-deep);
+  --md-primary-fg-color--light: #1d6b7d;
+  --md-primary-fg-color--dark: #0a3540;
+  --md-accent-fg-color: #0d9488;
+  --md-typeset-a-color: #0f766e;
+}
+
+/* Header: thin signal line under the bar */
+.md-header { border-bottom: 2px solid var(--rc-teal); }
+
+/* Headings */
+.md-typeset h1 { font-weight: 700; letter-spacing: -0.02em; }
+.md-typeset h2 { font-weight: 650; border-bottom: 1px solid rgba(20,184,166,.25); padding-bottom: .2em; }
+
+/* Tables read like dashboards */
+.md-typeset table:not([class]) th {
+  background: rgba(20,184,166,.12);
+  font-family: "JetBrains Mono", monospace;
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .04em;
+}
+
+/* Status tags: use <span class="rc-ok">healthy</span> etc. */
+.rc-ok, .rc-fault, .rc-alert {
+  font-family: "JetBrains Mono", monospace; font-size: .7rem;
+  padding: .1em .5em; border-radius: 4px; font-weight: 600;
+}
+.rc-ok    { color: var(--rc-teal);  background: rgba(20,184,166,.12); }
+.rc-fault { color: var(--rc-amber); background: rgba(245,158,11,.12); }
+.rc-alert { color: var(--rc-red);   background: rgba(239,68,68,.12); }
