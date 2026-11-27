@@ -1,0 +1,39 @@
+site_name: RecChaos
+site_description: A fault-injection benchmark and reference RecSysOps stack for recommender systems
+repo_url: https://github.com/leninjacobregi/recchaos
+repo_name: recchaos
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Roadmap: roadmap.md
+  - Devlog:
+      - devlog/index.md
+      - "Day 1 (27 Nov 2026)": devlog/day-01.md
+  - Decisions:
+      - decisions/index.md
+      - "ADR-000 Template": decisions/ADR-000-template.md
+      - "ADR-001 Dataset": decisions/ADR-001-dataset.md
+  - Experiments: experiments/index.md
+  - Faults: faults/index.md
+  - Reports: reports/index.md

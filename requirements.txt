@@ -1,0 +1,2 @@
+# Docs (Week 1). Model and serving dependencies are added as each part is built.
+mkdocs-material>=9.5
