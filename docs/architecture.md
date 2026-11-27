@@ -1,13 +1,20 @@
 # Architecture
 
-```text
- public dataset ──► replay/ (day-by-day clock) ──► recsys/ (retrieve → rank → re-rank) ──► served lists
-                                                        ▲                                    │
-                                    faults/ (inject + ground-truth log)                     ▼
-                                                                         telemetry (per stage, per day)
-                                                                                         │
-                                                                          detectors/ ──► scorer/ ──► report
-```
+[![RecChaos system architecture](assets/architecture.png)](assets/architecture.png)
+
+*Click the diagram to open it full size. Red dashed arrows show where each fault is injected; sky-blue arrows are the serving and telemetry flow; black arrows are evaluation.*
+
+??? note "Text version"
+
+    ```text
+     public dataset ──► replay/ (day-by-day clock) ──► recsys/ (retrieve → rank → re-rank) ──► served lists
+                                                            ▲                                    │
+                                        faults/ (inject + ground-truth log)                     ▼
+                                                                             telemetry (per stage, per day)
+                                                                                             │
+                                                                              detectors/ ──► scorer/ ──► report
+    ```
+
 
 | Stage | Component | v1 choice |
 | --- | --- | --- |

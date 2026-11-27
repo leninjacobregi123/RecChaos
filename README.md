@@ -20,6 +20,8 @@ Recommender systems rarely crash. They fail *silently*: a stale index, a dropped
 
 RecChaos builds a working multi-stage recommender, breaks it on purpose in recommender-specific ways while recording exactly what broke, and scores how well different monitors detect and diagnose each failure.
 
+<p align="center"><img src="docs/assets/architecture.png" alt="RecChaos system architecture" width="900"></p>
+
 ## The four parts
 
 | Part | Folder | What it does |
