@@ -1,6 +1,6 @@
 # ADR-001: Dataset
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-27
 
 ## Context
@@ -12,7 +12,7 @@ RecChaos needs timestamped user–item interactions to replay day by day, item m
 3. **MIND (news)**: strong for freshness faults, but short item lifetimes complicate the replay
 
 ## Decision
-Amazon Reviews 2023, one category. **Category: Video_Games** (proposed; accept once the Day 1 stats confirm enough daily traffic for the replay).
+Amazon Reviews 2023, one category. **Category: Video_Games.** The Day 1 stats confirm enough daily traffic to retrain every day; the time windows are in [ADR-002](ADR-002-time-windows.md).
 
 ## Day 1 numbers (Video_Games, 5-core)
 | Stat | Value |

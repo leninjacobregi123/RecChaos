@@ -4,4 +4,5 @@ Each significant choice gets an ADR: Context, Options, Decision, Consequences. C
 
 | ADR | Title | Status |
 | --- | --- | --- |
-| [001](ADR-001-dataset.md) | Dataset | Proposed |
+| [001](ADR-001-dataset.md) | Dataset | Accepted |
+| [002](ADR-002-time-windows.md) | Time windows and splits | Accepted |

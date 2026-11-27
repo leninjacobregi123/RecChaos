@@ -101,6 +101,7 @@ nav:
       - decisions/index.md
       - "ADR-000 · Template": decisions/ADR-000-template.md
       - "ADR-001 · Dataset": decisions/ADR-001-dataset.md
+      - "ADR-002 · Time windows": decisions/ADR-002-time-windows.md
   - Results:
       - Experiments: experiments/index.md
       - Reports: reports/index.md

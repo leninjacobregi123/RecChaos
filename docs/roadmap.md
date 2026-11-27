@@ -24,8 +24,8 @@ See [Projects](projects/index.md) for the six papers.
 - [x] Repo created on GitHub and pushed
 - [x] Docs site live on GitHub Pages
 - [x] Theme pushed
-- [ ] ADR-001 dataset decision accepted (category chosen)
+- [x] ADR-001 dataset decision accepted (category chosen)
 - [ ] GitHub Projects board with Week 1 tasks
 - [ ] LinkedIn launch post published and logged
 - [x] Data loader + exploration numbers
-- [ ] Devlog Day 1 entry written
+- [x] Devlog Day 1 entry written
