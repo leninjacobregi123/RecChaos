@@ -27,5 +27,5 @@ See [Projects](projects/index.md) for the six papers.
 - [ ] ADR-001 dataset decision accepted (category chosen)
 - [ ] GitHub Projects board with Week 1 tasks
 - [ ] LinkedIn launch post published and logged
-- [ ] Data loader + exploration numbers
+- [x] Data loader + exploration numbers
 - [ ] Devlog Day 1 entry written

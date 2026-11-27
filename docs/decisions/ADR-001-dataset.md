@@ -14,6 +14,21 @@ RecChaos needs timestamped user–item interactions to replay day by day, item m
 ## Decision
 Amazon Reviews 2023, one category. **Category: Video_Games** (proposed; accept once the Day 1 stats confirm enough daily traffic for the replay).
 
+## Day 1 numbers (Video_Games, 5-core)
+| Stat | Value |
+| --- | --- |
+| Raw interactions | 4,624,615 |
+| Users (5-core) | 94,762 |
+| Items (5-core) | 25,612 |
+| Interactions (5-core) | 814,586 |
+| Density | 0.0336% |
+| Date range | 1999-10-22 → 2023-09-02 |
+| Median interactions per active day | 55 |
+| Median interactions per user | 6 |
+| Share of interactions on the top 1% of items | 18.59% |
+
+Median daily volume: about 118 interactions per day in 2021–2022, falling to about 32 in 2023.
+
 ## Consequences
 - Timestamped interactions support the replay clock and daily retraining
 - Metadata supports cold-start and item-to-item sources
