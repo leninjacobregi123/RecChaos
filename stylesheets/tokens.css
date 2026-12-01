@@ -1,0 +1,86 @@
+/* ==========================================================================
+   RecChaos design tokens
+   The single source of truth for colour, type and shape. Every other
+   stylesheet reads these variables; change a value here, never inline.
+
+   Palette (4 colours, fixed roles):
+     Ink black   → structure: header, nav, headings, dark-mode background
+     Paper white → surface: page background, text on black
+     Sky blue    → signal: links, buttons, focus, healthy / active states
+     Alert red   → faults only: injected faults, detected failures, errors
+   Rule: red is never decorative. If it is red, something is broken.
+   ========================================================================== */
+
+:root {
+  /* Core palette */
+  --rc-black:      #0a0e17;
+  --rc-black-2:    #121826;
+  --rc-black-3:    #1c2433;
+  --rc-white:      #ffffff;
+  --rc-grey-50:    #f6f8fb;
+  --rc-grey-200:   #e3e8ef;
+  --rc-grey-500:   #64748b;
+
+  --rc-sky:        #0ea5e9;   /* accents, UI chrome */
+  --rc-sky-light:  #38bdf8;   /* links on black */
+  --rc-sky-deep:   #0369a1;   /* links on white (WCAG AA) */
+  --rc-sky-tint:   rgba(14, 165, 233, .10);
+
+  --rc-red:        #dc2626;
+  --rc-red-light:  #f87171;   /* red on black */
+  --rc-red-tint:   rgba(220, 38, 38, .10);
+
+  /* Type */
+  --rc-font-text:  "Inter", system-ui, sans-serif;
+  --rc-font-code:  "JetBrains Mono", ui-monospace, monospace;
+
+  /* Shape */
+  --rc-radius:     8px;
+  --rc-radius-sm:  4px;
+  --rc-shadow:     0 1px 2px rgba(10, 14, 23, .06), 0 4px 12px rgba(10, 14, 23, .06);
+}
+
+/* ---------- Light scheme: white page, black chrome ---------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        var(--rc-black);
+  --md-primary-fg-color--light: var(--rc-black-3);
+  --md-primary-fg-color--dark:  var(--rc-black);
+  --md-primary-bg-color:        var(--rc-white);
+  --md-accent-fg-color:         var(--rc-sky);
+  --md-accent-fg-color--transparent: var(--rc-sky-tint);
+
+  --md-default-bg-color:        var(--rc-white);
+  --md-typeset-color:           #1f2937;
+  --md-typeset-a-color:         var(--rc-sky-deep);
+  --md-code-bg-color:           var(--rc-grey-50);
+
+  --rc-surface:  var(--rc-grey-50);
+  --rc-line:     var(--rc-grey-200);
+  --rc-heading:  var(--rc-black);
+  --rc-muted:    var(--rc-grey-500);
+  --rc-table-head: var(--rc-black);
+  --rc-link:     var(--rc-sky-deep);
+  --rc-danger:   var(--rc-red);
+}
+
+/* ---------- Dark scheme: black page, black chrome ---------- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        var(--rc-black);
+  --md-primary-fg-color--light: var(--rc-black-3);
+  --md-primary-fg-color--dark:  var(--rc-black);
+  --md-primary-bg-color:        var(--rc-white);
+  --md-accent-fg-color:         var(--rc-sky-light);
+  --md-accent-fg-color--transparent: var(--rc-sky-tint);
+
+  --md-default-bg-color:        var(--rc-black);
+  --md-typeset-a-color:         var(--rc-sky-light);
+  --md-code-bg-color:           var(--rc-black-2);
+
+  --rc-surface:  var(--rc-black-2);
+  --rc-line:     var(--rc-black-3);
+  --rc-heading:  var(--rc-white);
+  --rc-muted:    #94a3b8;     /* AA on black; grey-500 is not */
+  --rc-table-head: var(--rc-black-3);
+  --rc-link:     var(--rc-sky-light);
+  --rc-danger:   var(--rc-red-light);
+}
