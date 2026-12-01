@@ -96,11 +96,13 @@ nav:
       - Projects:
           - projects/index.md
           - "P1 · Item-to-item CF": projects/p1-item-to-item.md
+          - "P2 · Matrix factorization / BPR": projects/p2-mf-bpr.md
           - Template: projects/template.md
       - Fault catalogue: faults/index.md
   - Devlog:
       - devlog/index.md
       - "Day 1 · 27 Nov 2026": devlog/day-01.md
+      - "Day 2 · 1 Dec 2026": devlog/day-02.md
   - Decisions:
       - decisions/index.md
       - "ADR-000 · Template": decisions/ADR-000-template.md
@@ -110,5 +112,6 @@ nav:
       - Experiments:
           - experiments/index.md
           - "EXP-001 · Week 1 baselines": experiments/exp-001-week1-baselines.md
+          - "EXP-002 · Week 2 BPR": experiments/exp-002-week2-bpr.md
       - Reports: reports/index.md
   - Brand: brand.md

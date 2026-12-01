@@ -44,7 +44,7 @@ Raw and processed data land in `data/`, which is never committed.
 
 ## Status
 
-**Week 1: dataset and loader.** Follow along in the [devlog](docs/devlog/index.md) and the [roadmap](docs/roadmap.md).
+**Week 2 of 11.** P1 (item-to-item CF) and P2 (matrix factorization with BPR) are rebuilt and tested. Under a time split, both lose to a 30-day popularity list ([EXP-001](docs/experiments/exp-001-week1-baselines.md), [EXP-002](docs/experiments/exp-002-week2-bpr.md)). Follow along in the [devlog](docs/devlog/index.md) and the [roadmap](docs/roadmap.md).
 
 ## Documentation
 

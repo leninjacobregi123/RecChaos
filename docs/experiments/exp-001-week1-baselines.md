@@ -59,3 +59,5 @@ So under a time-based split, all-time popularity is too easy a bar. Recent popul
 - P2 (MF/BPR) faces the same new-item problem; check whether it beats 30-day popularity.
 - A simple blend (item-to-item + recency) is a cheap follow-up, but it isn't part of the paper, so it stays out of P1.
 - Raw run files: `artifacts/runs/*.json` (not committed), produced at commit `ad409f1` plus this change.
+
+**Reproducibility (added 1 Dec 2026):** the intervals above can be recomputed with `python -m recsys.compare item_to_item_nall popularity --stage test` (and `recent_popularity_30d`). The saved code reproduces them within ±0.0007, which is resampling noise.

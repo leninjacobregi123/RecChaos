@@ -6,7 +6,7 @@
 | Week | Build goal | Gate |
 | --- | --- | --- |
 | 1 | Dataset, temporal split, evaluation harness, popularity baseline; **P1 Amazon item-to-item CF** | Item-to-item beats popularity on Recall@K ([result](experiments/exp-001-week1-baselines.md): beats all-time, loses to recent) |
-| 2 | **P2 matrix factorization / BPR** | MF/BPR beats item-to-item, or the reason is written up |
+| 2 | **P2 matrix factorization / BPR** | MF/BPR beats item-to-item, or the reason is written up ([result](experiments/exp-002-week2-bpr.md): ties item-to-item; reason written up) |
 | 3 | **P3 YouTube deep candidate generation + ranking** | Two-stage pipeline runs end to end |
 | 4 | **P4 two-tower + logQ correction + FAISS** | Corrected beats uncorrected; index recall measured |
 | 5 | **P5 MMoE ranker + P6 MMR/DPP re-ranker**; FastAPI serving | End-to-end request returns a list; p95 latency measured |

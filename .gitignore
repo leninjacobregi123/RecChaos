@@ -28,3 +28,6 @@ site/
 # Private session context (personal details; never commit)
 RECCHAOS_HANDOFF.md
 CLAUDE.local.md
+
+# Local content: post drafts, video kit, voice recordings (private, never commit)
+content/
